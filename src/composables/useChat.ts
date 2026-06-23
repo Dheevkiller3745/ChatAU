@@ -2,6 +2,8 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { supabase } from '../lib/supabaseClient'
 import { useAuth } from './useAuth'
 import confetti from 'canvas-confetti'
+import DOMPurify from 'dompurify'
+import debounce from 'lodash.debounce'
 
 export interface Message {
   id: string
@@ -58,10 +60,17 @@ export function useChat() {
     }
   }
 
-  const sendMessage = async (content: string) => {
-    if (!content.trim()) return
+  const sendMessage = debounce(async (rawContent: string) => {
+    // Trim and enforce max length (500 chars)
+    let content = rawContent.trim();
+    if (!content) return;
+    if (content.length > 500) {
+      content = content.slice(0, 500);
+    }
+    // Sanitize to prevent XSS
+    content = DOMPurify.sanitize(content, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] });
 
-    triggerFunIntegrations(content)
+    triggerFunIntegrations(content);
 
     if (isLocalMode.value) {
       const newMsg = {
@@ -101,7 +110,7 @@ export function useChat() {
     } catch (error) {
       console.error('Error sending message:', error)
     }
-  }
+  }, 300);
 
   onMounted(() => {
     fetchMessages()
