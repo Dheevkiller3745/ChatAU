@@ -20,14 +20,18 @@ watch(messages, async () => {
 </script>
 
 <template>
-  <div class="flex flex-col h-[calc(100vh-4rem)]">
+  <div class="flex flex-col h-[calc(100vh-4rem)]" id="chat-container" role="region" aria-label="Chat Application">
     <div 
+      id="chat-feed"
       ref="feedContainer"
       class="flex-1 overflow-y-auto pb-24 pt-4 scroll-smooth hide-scrollbar"
+      aria-live="polite"
+      aria-atomic="false"
+      aria-label="Chat messages feed"
     >
       <EmptyState v-if="messages.length === 0" />
       
-      <div v-else class="flex flex-col gap-4 px-2">
+      <div v-else class="flex flex-col gap-4 px-2" role="log" aria-label="Message history">
         <ChatBubble 
           v-for="msg in messages" 
           :key="msg.id" 
