@@ -12,7 +12,7 @@ const securityHeadersPlugin = () => ({
       res.setHeader('X-Frame-Options', 'SAMEORIGIN')
       res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
       res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
-      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co;"
+      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co ws: wss:;"
       res.setHeader('Content-Security-Policy', csp)
       next()
     })
@@ -23,7 +23,7 @@ const securityHeadersPlugin = () => ({
       res.setHeader('X-Frame-Options', 'SAMEORIGIN')
       res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
       res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(), camera=()')
-      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co;"
+      const csp = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.supabase.co ws: wss:;"
       res.setHeader('Content-Security-Policy', csp)
       next()
     })
